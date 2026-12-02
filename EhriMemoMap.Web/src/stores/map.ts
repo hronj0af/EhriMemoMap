@@ -710,6 +710,12 @@ export const useMapStore = defineStore('map', () => {
     ctrl.showPointOnMap(point, Math.min(PLACE_FOCUS_ZOOM, map.value?.initialVariables?.maxZoom || PLACE_FOCUS_ZOOM))
   }
 
+  /** Zvýraznění špendlíku místa při najetí myší na místo v detailu osoby (jen zařízení s myší) */
+  function highlightPlaceOnMap(mapPoint: string | null | undefined): void {
+    if (mapPoint && typeof window.matchMedia === 'function' && !window.matchMedia('(hover: hover)').matches) return
+    mapController().highlightTrajectoryPoint(parseGeoJsonPoint(mapPoint))
+  }
+
   /** Celá trajektorie na mapě (ikona u jména v detailu osoby). Na mobilu panel přes celou obrazovku zmenší. */
   function showWholeTrajectory(): void {
     if (mapType.value !== MapType.Trajectory) return
@@ -963,6 +969,7 @@ export const useMapStore = defineStore('map', () => {
     getVictimLongInfo,
     showVictim,
     showPlaceOnMap,
+    highlightPlaceOnMap,
     showVictimFromUrl,
     showWholeTrajectory,
     // handlery z mapy

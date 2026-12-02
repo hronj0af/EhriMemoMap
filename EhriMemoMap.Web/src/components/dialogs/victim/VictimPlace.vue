@@ -78,6 +78,10 @@ const multipleText = computed(() =>
             class="victim-place-link"
             :title="t('showOnMap')"
             @click="store.showPlaceOnMap(item.place.mapPoint)"
+            @mouseenter="store.highlightPlaceOnMap(item.place.mapPoint)"
+            @mouseleave="store.highlightPlaceOnMap(null)"
+            @focus="store.highlightPlaceOnMap(item.place.mapPoint)"
+            @blur="store.highlightPlaceOnMap(null)"
           >
             {{ item.text
             }}<svg class="victim-place-link-icon" viewBox="0 0 24 24" aria-hidden="true">

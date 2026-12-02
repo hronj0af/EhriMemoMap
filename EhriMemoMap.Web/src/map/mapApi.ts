@@ -893,6 +893,22 @@ export function showPointOnMap(point: Coordinate, zoom: number): void {
   ;(best as L.Marker | null)?.openTooltip()
 }
 
+/**
+ * Zvýrazní (zvětší a přenese nahoru) špendlíky zobrazené trajektorie v daném místě; null zvýraznění zruší.
+ * Používá se při najetí myší na místo v detailu osoby.
+ */
+export function highlightTrajectoryPoint(point: Coordinate | null): void {
+  const group = findGroup(LayerType.Narration + '_group')
+  if (!group) return
+  const target = point ? L.latLng(point.y, point.x) : null
+  group.eachLayer((layer) => {
+    if (!(layer instanceof L.Marker)) return
+    const element = layer.getElement()
+    if (!element) return
+    element.classList.toggle('trajectory-stop-highlight', !!target && layer.getLatLng().equals(target, 1e-7))
+  })
+}
+
 /** Aktuální střed a zoom mapy (pro návrat po zavření trajektorie) */
 export function getView(): { center: Coordinate; zoom: number } | null {
   if (!map) return null
@@ -1099,6 +1115,7 @@ export const mapApi: MapController = {
   hideTrajectory,
   fitTrajectory,
   showPointOnMap,
+  highlightTrajectoryPoint,
   getView,
   setView,
 }

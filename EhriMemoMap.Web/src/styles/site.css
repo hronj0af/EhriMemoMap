@@ -1113,3 +1113,17 @@ div.leaflet-overlay-pane svg > g path.statistics-polygon {
 .tilePaneMuted {
     filter: grayscale(90%) brightness(100%) contrast(105%);
 }
+
+/* Špendlík trajektorie zvýrazněný při najetí na místo v detailu osoby (zvětší se od špičky a přijde nahoru) */
+.trajectory-stop svg {
+    transition: transform 0.12s ease-out;
+    transform-origin: 50% 100%;
+}
+
+.trajectory-stop.trajectory-stop-highlight {
+    z-index: 100000 !important;
+}
+
+.trajectory-stop.trajectory-stop-highlight svg {
+    transform: scale(1.45);
+}

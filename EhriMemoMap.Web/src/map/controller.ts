@@ -51,6 +51,8 @@ export interface MapController {
   setView(center: Coordinate, zoom: number): void
   /** Vycentruje mapu na místo (a otevře popisek zastavení trajektorie v tomto místě) */
   showPointOnMap(point: Coordinate, zoom: number): void
+  /** Zvýrazní špendlíky trajektorie v daném místě (null = zrušit zvýraznění) */
+  highlightTrajectoryPoint(point: Coordinate | null): void
 }
 
 /** Volání z mapy do stavu aplikace (náhrada [JSInvokable] metod v Map.razor). */
@@ -97,6 +99,7 @@ const nullController: MapController = {
   getView: () => null,
   setView: noop,
   showPointOnMap: noop,
+  highlightTrajectoryPoint: noop,
 }
 
 let controller: MapController = nullController
