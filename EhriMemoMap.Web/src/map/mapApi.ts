@@ -178,6 +178,10 @@ export function initMap(settings: MapSettingsForLeaflet): void {
 
     const layer = convertMapSettingsObjectToMapLayer(layerSettings)
     if (layer) group.addLayer(layer)
+    // CSS třída podkladové mapy (mapsettings "cssClass") – celý panel dlaždic, např. ztlumení barev
+    if (layerSettings.type === LayerType.Base && layerSettings.cssClass) {
+      map.getPane('tilePane')?.classList.add(...layerSettings.cssClass.split(/\s+/).filter(Boolean))
+    }
 
     if (layerSettings.zIndex != null) group.setZIndex(layerSettings.zIndex)
   }

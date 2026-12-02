@@ -19,6 +19,9 @@ const showMoreOtherInfo = ref(false)
 
 const victim = computed(() => store.victimLongInfo)
 
+/** Velké Meziříčí: Poslední bydliště (před deportací) se řadí pod Bydliště, těsně před Deportaci */
+const lastResidencesBelow = computed(() => store.map?.initialVariables?.personalTrajectories ?? false)
+
 /** Nejbližší rodina: bratr (2), dcera (3), manžel (5), manželka (6), matka (7), otec (9), sestra (10), syn (13) */
 const CLOSEST_FAMILY = [2, 3, 5, 6, 7, 9, 10, 13]
 const closestFamily = computed(() =>
@@ -99,9 +102,17 @@ function label(key: string) {
             <!-- místo narození, bydliště k 13. 5. 1939, poslední bydliště před deportací, poslední bydliště, další bydliště -->
             <VictimPlace :type="22" :show-dates="false" />
             <VictimPlace :type="24" :show-dates="false" />
-            <VictimPlace :type="26" :show-dates="false" />
-            <VictimPlace :type="27" />
-            <VictimPlace :type="36" resource-name-type="otherResidence" />
+            <!-- mapy s osobními trajektoriemi: poslední bydliště pod ostatními bydlišti (před deportací) -->
+            <template v-if="lastResidencesBelow">
+              <VictimPlace :type="36" resource-name-type="otherResidence" />
+              <VictimPlace :type="26" :show-dates="false" />
+              <VictimPlace :type="27" />
+            </template>
+            <template v-else>
+              <VictimPlace :type="26" :show-dates="false" />
+              <VictimPlace :type="27" />
+              <VictimPlace :type="36" resource-name-type="otherResidence" />
+            </template>
             <tr v-if="transports.length > 0">
               <td>{{ label('deportation') }}</td>
               <td>

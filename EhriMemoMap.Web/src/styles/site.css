@@ -1108,3 +1108,8 @@ div.leaflet-overlay-pane svg > g path.statistics-polygon {
 .victim-name-tail {
     white-space: nowrap;
 }
+
+/* Ztlumená podkladová mapa (mapsettings: cssClass podkladové vrstvy) – ikony na ní nezanikají */
+.tilePaneMuted {
+    filter: grayscale(90%) brightness(100%) contrast(105%);
+}

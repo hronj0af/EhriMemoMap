@@ -13,10 +13,10 @@
       "homeTown": "Velké Meziříčí",
       "zoom": 15,
       "zoomMobile": 15,
-      "lat": 49.358,
-      "lng": 16.0118866,
-      "latMobile": 49.358,
-      "lngMobile": 16.0118866,
+      "lat": 49.35538,
+      "lng": 16.01704,
+      "latMobile": 49.35538,
+      "lngMobile": 16.01704,
       "minBounds": {
         "X": -90,
         "Y": -90
@@ -35,6 +35,7 @@
         "attribution": "MÚA AVČR <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
         "attributionUrl": "https://ehri.cz/memogis_cs.html#howto_credit",
         "type": "base",
+        "cssClass": "tilePaneMuted",
         "zIndex": "50",
         "selected": true
       },
@@ -79,16 +80,6 @@
         "minZoom": 15,
         "quickAccess": false,
         "backgroundColor": "#468a9b",
-        "fontColor": "Light"
-      },
-      {
-        "name": "memorial",
-        "placeType": "memorial",
-        "order": 5,
-        "type": "objects",
-        "minZoom": 15,
-        "quickAccess": false,
-        "backgroundColor": "#eb9622",
         "fontColor": "Light"
       }
     ]
